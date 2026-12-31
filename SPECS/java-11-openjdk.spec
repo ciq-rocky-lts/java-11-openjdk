@@ -1020,7 +1020,7 @@ Provides: java-%{javaver}-%{origin}-src%1 = %{epoch}:%{version}-%{release}
 
 Name:    java-%{javaver}-%{origin}
 Version: %{newjavaver}.%{buildver}
-Release: %{?eaprefix}%{rpmrelease}%{?extraver}.0.4%{?dist}
+Release: %{?eaprefix}%{rpmrelease}%{?extraver}.0.5%{?dist}
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons
 # and this change was brought into RHEL-4. java-1.5.0-ibm packages
 # also included the epoch in their virtual provides. This created a
@@ -1146,6 +1146,31 @@ Patch1007:	1007-orabug36904359-CVE-2024-21147-fix.patch
 
 # CIQ Patches
 Patch2000:      CVE-2025-50059.patch
+# JDK-8337692: Better TLS connection support
+Patch2001:      CVE-2025-21587.patch
+# JDK-8368032: Enhance Certificate Checking
+Patch2002:      CVE-2026-21945.patch
+# JDK-8356294: Enhance Path Factories (needed by JDK-8370529)
+Patch2003:      CVE-2026-22016-prereq-8356294.patch
+# JDK-8370529: Enhance Path Factories Redux
+Patch2004:      CVE-2026-22016.patch
+# JDK-8231449, JDK-8308144: SSLFlowDelegate rework (needed by JDK-8374557)
+Patch2005:      CVE-2026-34282-prereq-8231449.patch
+Patch2006:      CVE-2026-34282-prereq-8308144.patch
+# JDK-8374557: Enhance TLS connection handling
+Patch2007:      CVE-2026-34282.patch
+# JDK-8381185: Improve Nashorn index handling
+Patch2008:      CVE-2026-47057.patch
+# JDK-8381195: Enhance Dataview Implementation
+Patch2009:      CVE-2026-47058.patch
+# JDK-8381049: Enhance Jar handling
+Patch2010:      CVE-2026-47063.patch
+# JDK-8316771: Krb5 error codes and messages (needed by JDK-8387162)
+Patch2011:      CVE-2026-114939-prereq-8316771.patch
+# JDK-8387162: Enhance Kerberos tickets
+Patch2012:      CVE-2026-114939.patch
+# JDK-8393456: Improve TLS client connections
+Patch2013:      CVE-2026-114940.patch
 
 #############################################
 #
@@ -1505,6 +1530,19 @@ pushd %{top_level_dir_name}
 %patch1007 -p1
 
 %patch2000 -p1
+%patch2001 -p1
+%patch2002 -p1
+%patch2003 -p1
+%patch2004 -p1
+%patch2005 -p1
+%patch2006 -p1
+%patch2007 -p1
+%patch2008 -p1
+%patch2009 -p1
+%patch2010 -p1
+%patch2011 -p1
+%patch2012 -p1
+%patch2013 -p1
 
 
 popd # openjdk
@@ -2266,6 +2304,17 @@ require "copy_jdk_configs.lua"
 %endif
 
 %changelog
+* Wed Dec 30 2026 Jeff Uphoff <juphoff@ciq.com> - 1:11.0.23.0.9-2.0.5
+- Fix CVE-2025-21587: constant-time RSA unpadding of the TLS premaster secret
+- Fix CVE-2026-21945: filter AIA caIssuers URIs (com.sun.security.allowedAIALocations)
+- Fix CVE-2026-22016: apply secure processing settings in compiled XPath expressions
+- Fix CVE-2026-34282: HTTP client busy loop on TLS close_notify
+- Fix CVE-2026-47057: integer overflow in Nashorn typed array bounds check
+- Fix CVE-2026-47058: Nashorn DataView access outside the view's bounds
+- Fix CVE-2026-47063: missing content type checks in PKCS7 and timestamp verification
+- Fix CVE-2026-114939: check the transited realms of cross-realm Kerberos tickets
+- Fix CVE-2026-114940: reject TLS handshakes with a missing server certificate
+
 * Wed Jul 30 2025 Trinity Quirk <tquirk@ciq.com> - 1:11.0.23.0.9-2.0.4
 - Patch CVE-2025-50059
 
